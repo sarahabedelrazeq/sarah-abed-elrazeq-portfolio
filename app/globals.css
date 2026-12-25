@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Warm paper neutrals, near-black ink, one bright blue accent.
+   ------------------------------------------------------------------ */
+:root {
+  --paper: #f5f3ee;
+  --paper-raised: #fbfaf7;
+  --paper-sunken: #ece9e2;
+  --ink: #161513;
+  --ink-muted: #4f4c46;
+  --ink-subtle: #6b675f;
+  --rule: #d8d4ca;
+  --rule-strong: #b9b4a8;
+  --accent: #0057ff;
+  --accent-soft: #d6e4ff;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12110f;
+    --paper-raised: #1a1917;
+    --paper-sunken: #0c0b0a;
+    --ink: #eeebe5;
+    --ink-muted: #b3aea5;
+    --ink-subtle: #8f8a81;
+    --rule: #2d2b27;
+    --rule-strong: #46433d;
+    --accent: #3d8bff;
+    --accent-soft: #0a2550;
+    --on-accent: #12110f;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunken: var(--paper-sunken);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Line slides up from behind a mask (parent has overflow: clip). */
+@keyframes mask-up {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes draw-across {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  /* Leave room for the sticky header when jumping to anchors. */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Utilities
+   ------------------------------------------------------------------ */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
+/* Hero choreography: CSS only, so the LCP headline never waits for JS.
+   Delays come from --d (seconds) or --i (word index). */
+@utility hero-line {
+  display: block;
+  overflow: clip;
+  /* Keep descenders and italic overhang visible inside the mask. */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  padding-inline: 0.06em;
+  margin-inline: -0.06em;
+}
+
+@utility hero-line-inner {
+  display: block;
+  animation: mask-up 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--d, 0) * 1s);
+}
+
+@utility hero-word {
+  display: inline-block;
+  animation: word-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.55s + var(--i, 0) * 0.018s);
+}
+
+@utility hero-fade {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--d, 0) * 1s);
+}
+
+@utility rule-draw {
+  transform-origin: left;
+  animation: draw-across 1.2s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation-delay: calc(var(--d, 0) * 1s);
+}
+
+@utility float-soft {
+  animation: float 4.5s ease-in-out infinite;
+}
+
+/* `backwards` (not `both`): a lingering transform on the sticky header would
+   become the containing block for the fixed mobile menu. */
+@utility header-enter {
+  animation: drop-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Trailing cursor ring (see CursorFollower). Size lives on ::after so the
+   element's own transform can be used purely for position. */
+.cursor-ring {
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  will-change: transform;
+}
+
+.cursor-ring[data-visible="true"] {
+  opacity: 1;
+}
+
+.cursor-ring::after {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklab, var(--accent) 65%, transparent);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.cursor-ring[data-active="true"]::after {
+  transform: scale(1.55);
+  border-color: var(--accent);
+  background-color: color-mix(in oklab, var(--accent) 8%, transparent);
+}
+
+.cursor-ring[data-pressed="true"]::after {
+  transform: scale(0.75);
+}
+
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
