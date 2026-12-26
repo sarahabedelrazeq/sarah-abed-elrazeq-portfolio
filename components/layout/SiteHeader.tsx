@@ -140,7 +140,7 @@ export function SiteHeader({ name, navItems, cvPath, cvFileName }: SiteHeaderPro
           aria-label={`${name}, back to top`}
           onClick={() => setOpen(false)}
         >
-          <Logo size={34} className="shrink-0 text-accent" />
+          <Logo size={34} className="shrink-0 text-accent dark:text-white" />
           <span>
             <span className="font-bold">{first}</span>{" "}
             <span className="font-normal transition-colors duration-300 group-hover/brand:text-accent-text">
