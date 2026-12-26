@@ -13,7 +13,7 @@ export function getPersonJsonLd() {
     "@id": `${siteConfig.url}/#person`,
     name: profile.name,
     url: siteConfig.url,
-    jobTitle: profile.roles.join(" / "),
+    jobTitle: profile.title,
     description: siteConfig.description,
     email: `mailto:${profile.email}`,
     telephone: profile.phone,

@@ -16,23 +16,40 @@ import type { Project, ProjectKind } from "@/types/content";
  */
 export const projects: readonly Project[] = [
   {
-    id: "opensooq",
-    title: "OpenSooq",
+    id: "opensooq-add-post",
+    title: "Add Post",
     kind: "professional",
     context: "OpenSooq.com",
     period: "2025 – Present",
-    category: "Production marketplace platform",
+    category: "Marketplace listing flow",
     summary:
-      "Frontend work on a production online marketplace, centred on posting listings and managing your account.",
+      "Ground-up redevelopment of the flow for posting a listing on OpenSooq, built on a backend-driven dynamic form system.",
     contributions: [
-      "Refactored the Add Post and My OS modules for better performance and scalability",
-      "Voice input for listing titles and descriptions",
-      "Device management for account security",
-      "New user verification entry points",
-      "Add Post UX improvements, including a car plate preview",
+      "Led the redevelopment with Next.js, TypeScript, and Tailwind CSS",
+      "Contributed to the architecture of the dynamic form system",
+      "Configurable steps, nested widgets, and dynamic routing",
+      "Product features including AI-powered listing integration and voice input",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    links: [{ label: "opensooq.com", href: "https://opensooq.com" }],
+    featured: true,
+  },
+  {
+    id: "opensooq-my-os",
+    title: "My OS",
+    kind: "professional",
+    context: "OpenSooq.com",
+    period: "2025 – Present",
+    category: "Application modernization",
+    summary:
+      "Redevelopment of My OS on OpenSooq, replacing the legacy frontend structure with a faster, more maintainable one.",
+    contributions: [
+      "Initiated and led the redevelopment",
+      "Raised Lighthouse Performance from approximately 30 to 88–90",
+      "Significant accessibility and maintainability improvements",
+      "Better code quality through a new frontend structure",
     ],
     stack: [],
-    links: [{ label: "opensooq.com", href: "https://opensooq.com" }],
     featured: true,
   },
   {

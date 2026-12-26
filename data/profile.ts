@@ -4,15 +4,15 @@ export const profile: Profile = {
   name: "Sarah Abed Elrazeq",
   firstName: "Sarah",
   title: "Software Engineer",
-  roles: ["Software Engineer", "Frontend Engineer"],
+  roles: ["Software Engineer", "Frontend Architecture", "AI-Assisted Development"],
   location: "Amman, Jordan",
   intro:
-    "I build scalable, user-focused web applications with React, Next.js, and TypeScript. I care about clean architecture, maintainable code, performance, and creating meaningful user experiences.",
+    "I build, modernize, and optimize scalable web applications with React, Next.js, and TypeScript, from frontend architecture and technical leadership to performance and complex product features.",
   about: [
-    "I’m a frontend engineer with more than three years of professional experience building production web applications, from an online marketplace and a booking platform to enterprise banking control panels and a desktop QA tool.",
-    "Much of my work has been on products that already exist and need to grow: refactoring core modules, untangling structure so features are easier to ship, and improving performance and stability without disrupting the people who use them every day.",
-    "React and TypeScript are the foundation of how I work. I’m especially interested in software architecture, and in the decisions that keep a codebase maintainable as a product and its team scale.",
-    "I work closely with backend engineers, QA, and product teams, and I treat user experience and engineering quality as the same goal. The details that make an interface feel effortless are usually the result of careful engineering underneath.",
+    "Software Engineer with 5 years of experience building, modernizing, and optimizing scalable web applications, specializing in React, Next.js, and TypeScript.",
+    "Experienced in frontend architecture, technical leadership, performance engineering, and developing complex product features.",
+    "Proven ability to identify architectural challenges, lead application modernization initiatives, and deliver measurable improvements in performance, accessibility, and code quality.",
+    "Actively exploring AI-assisted software development and AI agent development, with a focus on integrating AI capabilities into modern engineering workflows.",
   ],
   email: "Sarah.abed.elrazeq@gmail.com",
   phone: "+962785584039",
@@ -33,8 +33,8 @@ export const profile: Profile = {
     },
   ],
   facts: [
-    { value: "3+", label: "Years building production frontends" },
-    { value: "6", label: "Roles since 2021, from internship to production platforms" },
+    { value: "5", label: "Years building, modernizing, and optimizing web applications" },
+    { value: "88+", label: "Lighthouse Performance across My OS pages, up from around 30" },
     { value: "12th", label: "Africa & Arab Collegiate Programming Championship" },
   ],
 };

@@ -62,7 +62,7 @@ export function Contact() {
               </Reveal>
             </h2>
             <Reveal as="p" delay={0.25} className="mt-6 max-w-md text-lg leading-relaxed text-ink-muted">
-              I’m open to Frontend Engineer roles where React, Next.js, and TypeScript are central,
+              I’m open to Software and Frontend Engineer roles where React, Next.js, and TypeScript are central,
               and to conversations about the products you’re building.
             </Reveal>
             <Reveal delay={0.4} className="mt-10 flex flex-col gap-3 sm:flex-row">

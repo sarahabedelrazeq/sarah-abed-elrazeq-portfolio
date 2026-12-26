@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/data/profile";
 
-export const alt = `${profile.name}, Software Engineer and Frontend Engineer specialising in React, Next.js and TypeScript`;
+export const alt = `${profile.name}, Software Engineer specialising in React, Next.js and TypeScript`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -31,8 +31,8 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             gap: 16,
-            fontSize: 22,
-            letterSpacing: 4,
+            fontSize: 20,
+            letterSpacing: 2,
             textTransform: "uppercase",
             color: MUTED,
             fontFamily: "monospace",

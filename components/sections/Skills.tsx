@@ -23,18 +23,18 @@ export function Skills() {
         </>
       }
     >
-      <div className="grid gap-12 md:grid-cols-3 md:gap-8 lg:gap-10">
+      <div className="grid gap-12 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-10 lg:gap-y-16">
         {skillGroups.map((group, index) => (
           <Reveal
             as="section"
             key={group.id}
             aria-labelledby={`skills-${group.id}`}
             className="group/skills"
-            delay={index * 0.12}
+            delay={(index % 4) * 0.12}
           >
             <div className="relative pt-4">
               {/* Ink rule draws in; an accent rule sweeps over it on hover */}
-              <RevealLine className="absolute inset-x-0 top-0 bg-ink" delay={0.1 + index * 0.12} />
+              <RevealLine className="absolute inset-x-0 top-0 bg-ink" delay={0.1 + (index % 4) * 0.12} />
               <span
                 aria-hidden="true"
                 className={`absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-700 ${EASE} group-hover/skills:scale-x-100`}
@@ -52,7 +52,7 @@ export function Skills() {
               <p className="mt-2 text-sm leading-relaxed text-ink-subtle">{group.description}</p>
             </div>
 
-            <RevealGroup as="ul" className="mt-6 border-t border-rule" stagger={0.045} delay={0.2 + index * 0.1}>
+            <RevealGroup as="ul" className="mt-6 border-t border-rule" stagger={0.045} delay={0.2 + (index % 4) * 0.1}>
               {group.items.map((skill) => (
                 <RevealItem
                   as="li"

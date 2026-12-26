@@ -15,7 +15,7 @@ export function Experience() {
           <em className="text-accent">tooling</em>.
         </>
       }
-      intro="Six roles since 2021, from responsive interfaces to leading refactors and shipping security and verification features on a live marketplace."
+      intro="Six roles since 2021, from responsive interfaces to leading the redevelopment of core products on a live marketplace."
     >
       <TimelineProgress>
         <ol className="lg:border-b lg:border-rule">
