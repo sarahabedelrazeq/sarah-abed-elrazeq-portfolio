@@ -19,7 +19,7 @@ export function Projects() {
       }
       intro={
         <p className="flex gap-3 text-sm">
-          <Info size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+          <Info size={16} className="mt-0.5 shrink-0 text-accent-text" aria-hidden="true" />
           <span>
             Everything below was built during employment or client engagements
             {hasIndependent ? ", except items marked as independent projects" : ""}. Details stay

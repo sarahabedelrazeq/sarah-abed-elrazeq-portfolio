@@ -45,7 +45,7 @@ export function Contact() {
         <div className="relative pt-6">
           <RevealLine className="absolute inset-x-0 top-0 bg-rule-strong" />
           <Reveal as="p" className="eyebrow flex items-center gap-3" y={10} delay={0.1}>
-            <span className="text-accent">06</span>
+            <span className="text-accent-text">06</span>
             <RevealLine className="w-8 bg-rule-strong" delay={0.3} />
             <span>Contact</span>
           </Reveal>
@@ -55,7 +55,7 @@ export function Contact() {
           <div className="lg:col-span-6">
             <h2
               id="contact-heading"
-              className="font-serif text-[clamp(2.6rem,8vw,5.5rem)] leading-[0.95] font-light tracking-[-0.03em]"
+              className="text-[clamp(2.6rem,8vw,5.5rem)] leading-[1.12] font-bold tracking-[-0.01em]"
             >
               <Reveal as="span" className="block" y={36} delay={0.1}>
                 Let’s build something <em className="whitespace-nowrap text-accent">well-made</em>.
@@ -96,9 +96,9 @@ export function Contact() {
                 <a
                   href={row.href}
                   {...(row.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="group flex min-h-16 items-center gap-4 py-4 transition-colors hover:text-accent"
+                  className="group flex min-h-16 items-center gap-4 py-4 transition-colors hover:text-accent-text"
                 >
-                  <span className="text-ink-subtle transition-colors group-hover:text-accent">
+                  <span className="text-ink-subtle transition-colors group-hover:text-accent-text">
                     {row.icon}
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
@@ -108,7 +108,7 @@ export function Contact() {
                   <ArrowUpRight
                     size={18}
                     aria-hidden="true"
-                    className="shrink-0 text-ink-subtle transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                    className="shrink-0 text-ink-subtle transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text"
                   />
                   {row.external ? <span className="sr-only">(opens in a new tab)</span> : null}
                 </a>

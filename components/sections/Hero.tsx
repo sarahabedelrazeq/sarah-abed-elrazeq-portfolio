@@ -44,17 +44,17 @@ export function Hero() {
 
         <h1
           id="home-heading"
-          className="mt-8 font-serif text-[clamp(2.9rem,11vw,8.5rem)] leading-[0.92] font-light tracking-[-0.035em]"
+          className="mt-8 text-[clamp(3.25rem,12vw,8.5rem)] leading-[1.12] font-bold tracking-[-0.01em]"
         >
           <span className="hero-line">
             <span className="hero-line-inner" style={delay(0.12)}>
               {firstName}
             </span>
           </span>
-          <span className="hero-line italic text-ink-muted">
+          <span className="hero-line font-normal">
             <span className="hero-line-inner" style={delay(0.24)}>
               {lastNames.join(" ")}
-              <span className="float-soft inline-block text-accent not-italic [animation-delay:1.4s]">
+              <span className="float-soft inline-block text-accent [animation-delay:1.4s]">
                 .
               </span>
             </span>
@@ -136,7 +136,7 @@ export function Hero() {
                   <dt className="order-2 text-sm leading-snug text-ink-muted transition-colors duration-300 group-hover/fact:text-ink">
                     {fact.label}
                   </dt>
-                  <dd className="order-1 w-16 shrink-0 font-serif text-4xl font-light tracking-tight text-accent transition-transform duration-500 ease-out group-hover/fact:translate-x-1">
+                  <dd className="order-1 w-16 shrink-0 text-4xl font-bold tracking-[-0.01em] text-accent transition-transform duration-500 ease-out group-hover/fact:translate-x-1">
                     {fact.value}
                   </dd>
                 </div>

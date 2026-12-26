@@ -4,7 +4,7 @@ import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 
 export function Tag({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center rounded-full border border-rule px-2.5 py-1 font-mono text-[0.68rem] leading-none tracking-wide text-ink-muted transition-[color,border-color,background-color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-accent/60 hover:bg-accent-soft/60 hover:text-ink">
+    <span className="inline-flex items-center rounded-full border border-rule px-2.5 py-1 text-xs leading-none tracking-wide text-ink-muted transition-[color,border-color,background-color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-accent/60 hover:bg-accent-soft/60 hover:text-ink">
       {children}
     </span>
   );

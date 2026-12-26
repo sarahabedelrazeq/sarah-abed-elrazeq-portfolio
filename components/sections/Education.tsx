@@ -1,7 +1,6 @@
 import { Award, GraduationCap } from "lucide-react";
 import { achievement, education } from "@/data/profile";
 import { Reveal } from "@/components/motion/Reveal";
-import { Spotlight } from "@/components/motion/Spotlight";
 import { Section } from "@/components/ui/Section";
 
 export function Education() {
@@ -21,11 +20,10 @@ export function Education() {
         <Reveal
           as="article"
           aria-labelledby="achievement-heading"
-          className="group relative isolate overflow-hidden rounded-2xl border border-rule bg-[#1b1917] p-6 text-[#f3f0ea] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_28px_56px_-30px_rgba(0,0,0,0.6)] motion-reduce:hover:translate-y-0 sm:p-10 lg:col-span-8"
+          className="group relative isolate overflow-hidden rounded-2xl border border-rule bg-accent p-6 text-on-accent transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_28px_56px_-30px_var(--accent)] motion-reduce:hover:translate-y-0 sm:p-10 lg:col-span-8"
         >
-          <Spotlight className="-z-10 mix-blend-screen" />
-          <div className="flex items-center gap-2 font-mono text-[0.7rem] tracking-[0.14em] text-[#f3f0ea]/70 uppercase">
-            <Award size={14} aria-hidden="true" className="text-[#3d8bff]" />
+          <div className="flex items-center gap-2 text-xs tracking-[0.14em] text-ink uppercase">
+            <Award size={14} aria-hidden="true" />
             Achievement · <time dateTime="2020-12">{achievement.date}</time>
           </div>
 
@@ -34,21 +32,21 @@ export function Education() {
               as="p"
               y={40}
               delay={0.2}
-              className="origin-bottom-left transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] font-serif text-[clamp(5.5rem,22vw,11rem)] leading-[0.8] font-light tracking-[-0.05em] text-[#3d8bff]"
+              className="origin-bottom-left transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] text-[clamp(5.5rem,22vw,11rem)] leading-[0.8] font-bold tracking-[-0.01em]"
               aria-hidden="true"
             >
               {achievement.rank}
               <span className="align-top text-[0.35em] tracking-normal">th</span>
             </Reveal>
             <Reveal className="pb-2" delay={0.35}>
-              <h3 id="achievement-heading" className="font-serif text-2xl leading-tight font-normal sm:text-3xl">
+              <h3 id="achievement-heading" className="text-2xl leading-snug font-bold sm:text-3xl">
                 {achievement.result}
               </h3>
-              <p className="mt-2 text-[#f3f0ea]/80">{achievement.title}</p>
+              <p className="mt-2 text-lg text-ink">{achievement.title}</p>
             </Reveal>
           </div>
 
-          <p className="mt-8 max-w-xl border-t border-[#f3f0ea]/15 pt-6 text-sm leading-relaxed text-[#f3f0ea]/70">
+          <p className="mt-8 max-w-xl border-t border-ink/30 pt-6 text-sm leading-relaxed text-ink">
             {achievement.description}
           </p>
         </Reveal>
@@ -64,15 +62,15 @@ export function Education() {
             <GraduationCap
               size={14}
               aria-hidden="true"
-              className="text-accent transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:-rotate-12"
+              className="text-accent-text transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:-rotate-12"
             />
             Education
           </div>
-          <h3 id="education-degree" className="mt-8 font-serif text-2xl leading-tight font-normal">
+          <h3 id="education-degree" className="mt-8 text-2xl leading-snug font-bold">
             {education.degree}
           </h3>
           <p className="mt-3 text-ink-muted">{education.institution}</p>
-          <p className="mt-auto pt-10 font-mono text-xs text-ink-subtle">{education.period}</p>
+          <p className="mt-auto pt-10 text-xs text-ink-subtle">{education.period}</p>
         </Reveal>
       </div>
     </Section>

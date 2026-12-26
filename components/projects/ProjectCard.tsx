@@ -62,16 +62,16 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               className={`absolute inset-0 bg-[radial-gradient(circle_at_80%_120%,color-mix(in_oklab,var(--accent)_10%,transparent),transparent_60%)] opacity-0 transition-[opacity,transform] duration-700 ${EASE} group-hover:scale-110 group-hover:opacity-100`}
             />
             <div className="relative flex items-start justify-between gap-4">
-              <span className="font-mono text-xs text-ink-subtle">P/{pad(index + 1)}</span>
+              <span className="text-xs text-ink-subtle">P/{pad(index + 1)}</span>
               <span
-                className={`rounded-full border border-rule-strong px-2.5 py-1 font-mono text-[0.65rem] tracking-wider text-ink-muted uppercase transition-colors duration-300 group-hover:border-accent/50 group-hover:text-ink`}
+                className={`rounded-full border border-rule-strong px-2.5 py-1 text-xs tracking-wider text-ink-muted uppercase transition-colors duration-300 group-hover:border-accent/50 group-hover:text-ink`}
               >
                 {projectKindLabel[project.kind]}
               </span>
             </div>
             <p
               aria-hidden="true"
-              className={`relative mt-10 origin-bottom-left font-serif leading-[0.9] font-light tracking-[-0.03em] text-ink/15 transition-[color,transform] duration-700 ${EASE} group-hover:scale-[1.06] group-hover:text-accent/80 motion-reduce:group-hover:scale-100 ${
+              className={`relative mt-10 origin-bottom-left leading-[0.9] font-bold tracking-[-0.01em] text-ink/15 transition-[color,transform] duration-700 ${EASE} group-hover:scale-[1.06] group-hover:text-accent/80 motion-reduce:group-hover:scale-100 ${
                 featured ? "text-7xl sm:text-8xl" : "text-6xl"
               }`}
             >
@@ -90,7 +90,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
         <h3
           id={headingId}
-          className={`mt-3 font-serif leading-tight font-normal tracking-tight transition-colors duration-300 group-hover:text-accent ${
+          className={`mt-3 leading-snug font-bold tracking-[-0.01em] transition-colors duration-300 group-hover:text-accent-text ${
             featured ? "text-3xl sm:text-4xl" : "text-2xl sm:text-[1.75rem]"
           }`}
         >
@@ -134,7 +134,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/link inline-flex min-h-11 items-center gap-1 text-sm font-medium transition-colors hover:text-accent"
+                    className="group/link inline-flex min-h-11 items-center gap-1 text-sm font-medium transition-colors hover:text-accent-text"
                   >
                     <span className="link-underline">{link.label}</span>
                     <ArrowUpRight

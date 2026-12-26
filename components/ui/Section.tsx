@@ -29,7 +29,7 @@ export function Section({ id, index, label, title, intro, children, className = 
           <RevealLine className="absolute inset-x-0 top-0 bg-rule-strong" />
 
           <Reveal as="p" className="eyebrow flex items-center gap-3" y={10} delay={0.1}>
-            <span className="text-accent">{index}</span>
+            <span className="text-accent-text">{index}</span>
             <RevealLine className="w-8 bg-rule-strong" delay={0.3} />
             <span>{label}</span>
           </Reveal>
@@ -37,7 +37,7 @@ export function Section({ id, index, label, title, intro, children, className = 
           <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:gap-10">
             <h2
               id={headingId}
-              className="font-serif text-[2.1rem] leading-[1.05] font-light tracking-[-0.02em] text-balance sm:text-5xl lg:col-span-7 lg:text-[3.5rem]"
+              className="text-[2.1rem] leading-[1.18] font-bold tracking-[-0.01em] text-balance sm:text-5xl lg:col-span-7 lg:text-[3.5rem]"
             >
               <Reveal as="span" className="block" y={28} delay={0.15}>
                 {title}

@@ -40,13 +40,13 @@ export function Skills() {
                 className={`absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-700 ${EASE} group-hover/skills:scale-x-100`}
               />
               <p
-                className="float-soft font-mono text-xs text-accent"
+                className="float-soft text-xs text-accent-text"
                 style={{ animationDelay: `${index * 0.6}s` }}
                 aria-hidden="true"
               >
                 {String(index + 1).padStart(2, "0")}
               </p>
-              <h3 id={`skills-${group.id}`} className="mt-3 font-serif text-2xl font-normal tracking-tight">
+              <h3 id={`skills-${group.id}`} className="mt-3 text-2xl font-bold tracking-[-0.01em]">
                 {group.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-subtle">{group.description}</p>
@@ -66,7 +66,7 @@ export function Skills() {
                     className={`absolute inset-0 -z-10 origin-left scale-x-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--accent)_8%,transparent),transparent)] transition-transform duration-500 ${EASE} group-hover/skill:scale-x-100`}
                   />
                   <span
-                    className={`transition-[transform,color] duration-300 ${EASE} group-hover/skill:translate-x-2 group-hover/skill:text-accent`}
+                    className={`transition-[transform,color] duration-300 ${EASE} group-hover/skill:translate-x-2 group-hover/skill:text-accent-text`}
                   >
                     {skill}
                   </span>

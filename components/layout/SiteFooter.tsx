@@ -19,7 +19,7 @@ export async function SiteFooter() {
         </p>
         <a
           href="#home"
-          className="inline-flex min-h-11 items-center gap-2 self-start text-ink transition-colors hover:text-accent sm:self-auto"
+          className="inline-flex min-h-11 items-center gap-2 self-start text-ink transition-colors hover:text-accent-text sm:self-auto"
         >
           Back to top
           <ArrowUp size={15} aria-hidden="true" />

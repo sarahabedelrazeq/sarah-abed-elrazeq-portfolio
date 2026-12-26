@@ -34,7 +34,7 @@ export function About() {
     >
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
-          <Reveal as="p" className="font-serif text-2xl leading-snug font-light text-pretty sm:text-[1.75rem]">
+          <Reveal as="p" className="text-2xl leading-snug text-pretty sm:text-[1.75rem]">
             {lead}
           </Reveal>
           <RevealGroup className="mt-8 space-y-5 text-base leading-relaxed text-ink-muted sm:text-lg" stagger={0.1}>
@@ -56,7 +56,7 @@ export function About() {
                 className="group/principle grid grid-cols-[2rem_1fr] border-b border-rule py-5"
               >
                 <span
-                  className="font-mono text-xs text-accent transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/principle:translate-x-1"
+                  className="text-xs text-accent-text transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/principle:translate-x-1"
                   aria-hidden="true"
                 >
                   {String(index + 1).padStart(2, "0")}

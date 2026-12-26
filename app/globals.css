@@ -2,38 +2,24 @@
 
 /* ------------------------------------------------------------------
    Design tokens
-   Warm paper neutrals, near-black ink, one bright blue accent.
+   Brand: blue #0073ff, light #f1f1f1, black. Oswald bold for headings,
+   Oswald regular for everything else. The site has a single light theme.
    ------------------------------------------------------------------ */
 :root {
-  --paper: #f5f3ee;
-  --paper-raised: #fbfaf7;
-  --paper-sunken: #ece9e2;
-  --ink: #161513;
-  --ink-muted: #4f4c46;
-  --ink-subtle: #6b675f;
-  --rule: #d8d4ca;
-  --rule-strong: #b9b4a8;
-  --accent: #0057ff;
-  --accent-soft: #d6e4ff;
+  --paper: #f1f1f1;
+  --paper-raised: #ffffff;
+  --paper-sunken: #e6e6e6;
+  --ink: #0a0a0a;
+  --ink-muted: #3d3d3d;
+  --ink-subtle: #595959;
+  --rule: #d4d4d4;
+  --rule-strong: #a8a8a8;
+  --accent: #0073ff;
+  /* Brand blue darkened just enough to stay readable in small text. */
+  --accent-text: #005fd6;
+  --accent-soft: #d6e8ff;
   --on-accent: #ffffff;
   color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #12110f;
-    --paper-raised: #1a1917;
-    --paper-sunken: #0c0b0a;
-    --ink: #eeebe5;
-    --ink-muted: #b3aea5;
-    --ink-subtle: #8f8a81;
-    --rule: #2d2b27;
-    --rule-strong: #46433d;
-    --accent: #3d8bff;
-    --accent-soft: #0a2550;
-    --on-accent: #12110f;
-    color-scheme: dark;
-  }
 }
 
 @theme inline {
@@ -46,12 +32,11 @@
   --color-rule: var(--rule);
   --color-rule-strong: var(--rule-strong);
   --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-oswald), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
 
   --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
@@ -132,7 +117,12 @@
     background-color: var(--paper);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
+    letter-spacing: 0.01em;
+  }
+
+  /* Oswald has no italic; emphasis is carried by colour instead. */
+  em {
+    font-style: normal;
   }
 
   /* Leave room for the sticky header when jumping to anchors. */
@@ -170,10 +160,9 @@
    Utilities
    ------------------------------------------------------------------ */
 @utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   line-height: 1rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-subtle);
 }
@@ -183,7 +172,7 @@
 @utility hero-line {
   display: block;
   overflow: clip;
-  /* Keep descenders and italic overhang visible inside the mask. */
+  /* Keep descenders visible inside the mask. */
   padding-bottom: 0.08em;
   margin-bottom: -0.08em;
   padding-inline: 0.06em;

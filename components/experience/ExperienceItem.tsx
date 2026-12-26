@@ -31,7 +31,7 @@ export function ExperienceItem({ item }: ExperienceItemProps) {
       <TimelineNode current={isCurrent} />
 
       <div className="lg:col-span-3">
-        <p className="font-mono text-xs tracking-wide text-ink-subtle transition-colors duration-300 group-hover/row:text-accent">
+        <p className="text-xs tracking-wide text-ink-subtle transition-colors duration-300 group-hover/row:text-accent-text">
           <time dateTime={toDateTime(item.start)}>{formatYearMonth(item.start)}</time>
           {" – "}
           {item.end ? (
@@ -41,7 +41,7 @@ export function ExperienceItem({ item }: ExperienceItemProps) {
           )}
         </p>
         {isCurrent ? (
-          <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[0.68rem] tracking-wide text-accent uppercase">
+          <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-accent-soft px-2.5 py-1 text-xs tracking-wide text-accent-text uppercase">
             <span aria-hidden="true" className="relative size-1.5 rounded-full bg-accent">
               <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
             </span>
@@ -51,7 +51,7 @@ export function ExperienceItem({ item }: ExperienceItemProps) {
       </div>
 
       <div className="lg:col-span-4">
-        <h3 className="font-serif text-2xl leading-tight font-normal tracking-tight transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/row:translate-x-1 sm:text-3xl">
+        <h3 className="text-2xl leading-snug font-bold tracking-[-0.01em] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/row:translate-x-1 sm:text-3xl">
           {item.company}
         </h3>
         <p className="mt-2 text-sm text-ink">{item.role}</p>

@@ -10,6 +10,7 @@ import {
 } from "framer-motion";
 import { ArrowDownToLine, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Logo } from "@/components/ui/Logo";
 import type { NavItem } from "@/types/content";
 
 interface SiteHeaderProps {
@@ -134,13 +135,16 @@ export function SiteHeader({ name, navItems, cvPath, cvFileName }: SiteHeaderPro
       <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-6 px-4 sm:px-8">
         <a
           href="#home"
-          className="group/brand font-serif text-lg tracking-tight"
+          className="group/brand inline-flex items-center gap-2.5 text-xl tracking-[-0.01em]"
           aria-label={`${name}, back to top`}
           onClick={() => setOpen(false)}
         >
-          <span className="font-normal">{first}</span>{" "}
-          <span className="font-light italic text-ink-muted transition-colors duration-300 group-hover/brand:text-accent">
-            {rest.join(" ")}
+          <Logo size={34} className="shrink-0 text-accent" />
+          <span>
+            <span className="font-bold">{first}</span>{" "}
+            <span className="font-normal transition-colors duration-300 group-hover/brand:text-accent-text">
+              {rest.join(" ")}
+            </span>
           </span>
         </a>
 
@@ -238,12 +242,12 @@ export function SiteHeader({ name, navItems, cvPath, cvFileName }: SiteHeaderPro
                     <a
                       href={`#${item.id}`}
                       aria-current={active === item.id ? "true" : undefined}
-                      className={`flex items-baseline gap-4 py-4 font-serif text-3xl font-light tracking-tight transition-[color,translate] duration-300 active:translate-x-1 ${
-                        active === item.id ? "text-accent" : ""
+                      className={`flex items-baseline gap-4 py-4 text-3xl font-bold tracking-[-0.01em] transition-[color,translate] duration-300 active:translate-x-1 ${
+                        active === item.id ? "text-accent-text" : ""
                       }`}
                       onClick={() => close(false)}
                     >
-                      <span className="font-mono text-xs text-accent">
+                      <span className="text-xs text-accent-text">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       {item.label}
@@ -256,7 +260,7 @@ export function SiteHeader({ name, navItems, cvPath, cvFileName }: SiteHeaderPro
                 variants={menuItemVariants}
                 href={cvPath}
                 download={cvFileName}
-                className="mt-auto inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-sm font-medium text-paper"
+                className="mt-auto inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-medium text-on-accent"
               >
                 <ArrowDownToLine size={16} aria-hidden="true" />
                 Download CV
