@@ -63,7 +63,7 @@ export function BinaryGrid() {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     const fontFamily = getComputedStyle(canvas).fontFamily;
-    const palette = readPalette();
+    let palette = readPalette();
     let width = 0;
     let height = 0;
     let frame = 0;
@@ -194,6 +194,13 @@ export function BinaryGrid() {
     };
     const onVisibility = () => (document.hidden ? pause() : play());
 
+    // Repaint in the new colours when the theme switches.
+    const themeObserver = new MutationObserver(() => {
+      palette = readPalette();
+      if (!running) draw(performance.now());
+    });
+    themeObserver.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
 
@@ -223,6 +230,7 @@ export function BinaryGrid() {
     return () => {
       disposed = true;
       pause();
+      themeObserver.disconnect();
       resizeObserver.disconnect();
       intersection.disconnect();
       window.removeEventListener("pointermove", onMove);

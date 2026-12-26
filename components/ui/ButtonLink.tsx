@@ -20,7 +20,7 @@ const sweep =
   "before:absolute before:inset-0 before:-z-10 before:origin-right before:scale-x-0 before:rounded-[inherit] before:transition-transform before:duration-500 before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:before:origin-left hover:before:scale-x-100";
 
 const variants: Record<Variant, string> = {
-  primary: `bg-accent px-6 text-on-accent hover:shadow-[0_10px_30px_-12px_var(--accent)] before:bg-ink ${sweep}`,
+  primary: `bg-accent px-6 text-on-accent hover:text-paper hover:shadow-[0_10px_30px_-12px_var(--accent)] before:bg-ink ${sweep}`,
   secondary: `border border-rule-strong bg-paper px-6 text-ink hover:border-ink before:bg-paper-raised ${sweep}`,
   quiet: "px-1 text-ink hover:text-accent-text",
 };

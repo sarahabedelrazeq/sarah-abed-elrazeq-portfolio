@@ -1,9 +1,12 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* ------------------------------------------------------------------
    Design tokens
    Brand: blue #0073ff, light #f1f1f1, black. Oswald bold for headings,
-   Oswald regular for everything else. The site has a single light theme.
+   Oswald regular for everything else. Light and dark share the
+   same blue; <html data-theme> picks one (see lib/theme.ts).
    ------------------------------------------------------------------ */
 :root {
   --paper: #f1f1f1;
@@ -20,6 +23,21 @@
   --accent-soft: #d6e8ff;
   --on-accent: #ffffff;
   color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --paper: #0a0a0a;
+  --paper-raised: #161616;
+  --paper-sunken: #050505;
+  --ink: #f1f1f1;
+  --ink-muted: #c4c4c4;
+  --ink-subtle: #999999;
+  --rule: #2a2a2a;
+  --rule-strong: #4d4d4d;
+  /* Brand blue lightened just enough to stay readable in small text. */
+  --accent-text: #4d9dff;
+  --accent-soft: #06264d;
+  color-scheme: dark;
 }
 
 @theme inline {

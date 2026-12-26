@@ -22,7 +22,7 @@ export function Education() {
           aria-labelledby="achievement-heading"
           className="group relative isolate overflow-hidden rounded-2xl border border-rule bg-accent p-6 text-on-accent transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_28px_56px_-30px_var(--accent)] motion-reduce:hover:translate-y-0 sm:p-10 lg:col-span-8"
         >
-          <div className="flex items-center gap-2 text-xs tracking-[0.14em] text-ink uppercase">
+          <div className="flex items-center gap-2 text-xs tracking-[0.14em] text-black uppercase">
             <Award size={14} aria-hidden="true" />
             Achievement · <time dateTime="2020-12">{achievement.date}</time>
           </div>
@@ -42,11 +42,11 @@ export function Education() {
               <h3 id="achievement-heading" className="text-2xl leading-snug font-bold sm:text-3xl">
                 {achievement.result}
               </h3>
-              <p className="mt-2 text-lg text-ink">{achievement.title}</p>
+              <p className="mt-2 text-lg text-black">{achievement.title}</p>
             </Reveal>
           </div>
 
-          <p className="mt-8 max-w-xl border-t border-ink/30 pt-6 text-sm leading-relaxed text-ink">
+          <p className="mt-8 max-w-xl border-t border-black/30 pt-6 text-sm leading-relaxed text-black">
             {achievement.description}
           </p>
         </Reveal>

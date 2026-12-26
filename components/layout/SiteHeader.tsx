@@ -12,6 +12,7 @@ import { ArrowDownToLine, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 import type { NavItem } from "@/types/content";
+import { ThemeToggle } from "./ThemeToggle";
 
 interface SiteHeaderProps {
   name: string;
@@ -184,6 +185,7 @@ export function SiteHeader({ name, navItems, cvPath, cvFileName }: SiteHeaderPro
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <a
             href={cvPath}
             download={cvFileName}
