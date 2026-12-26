@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { profile } from "@/data/profile";
 
@@ -5,12 +7,20 @@ export const alt = `${profile.name}, Software Engineer specialising in React, Ne
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const PAPER = "#f5f3ee";
-const INK = "#161513";
-const MUTED = "#6b675f";
-const ACCENT = "#0057ff";
+const BLUE = "#0073ff";
+const LIGHT = "#f1f1f1";
+const INK = "#0a0a0a";
+
+// Read once at module level so the image is generated at build time.
+const [regular, bold, icon] = await Promise.all([
+  readFile(join(process.cwd(), "assets/fonts/Oswald-Regular.ttf")),
+  readFile(join(process.cwd(), "assets/fonts/Oswald-Bold.ttf")),
+  readFile(join(process.cwd(), "app/icon.svg"), "base64"),
+]);
 
 export default function OpenGraphImage() {
+  const [firstName, ...lastNames] = profile.name.split(" ");
+
   return new ImageResponse(
     (
       <div
@@ -20,33 +30,20 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "72px 80px",
-          background: PAPER,
-          color: INK,
-          fontFamily: "serif",
+          padding: "64px 80px",
+          background: BLUE,
+          color: LIGHT,
+          fontFamily: "Oswald",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 16,
-            fontSize: 20,
-            letterSpacing: 2,
-            textTransform: "uppercase",
-            color: MUTED,
-            fontFamily: "monospace",
-          }}
-        >
-          <div style={{ width: 14, height: 14, borderRadius: 999, background: ACCENT }} />
-          {profile.roles.join(" · ")}
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ fontSize: 30, color: INK }}>{profile.roles.join(" · ")}</div>
+          <img src={`data:image/svg+xml;base64,${icon}`} width={120} height={120} alt="" />
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 120, lineHeight: 1, letterSpacing: -4 }}>Sarah</div>
-          <div style={{ display: "flex", fontSize: 120, lineHeight: 1, letterSpacing: -4, color: MUTED }}>
-            Abed Elrazeq<span style={{ color: ACCENT }}>.</span>
-          </div>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 116, lineHeight: 1.15, paddingBottom: 20 }}>
+          <div style={{ fontWeight: 700 }}>{firstName}</div>
+          <div>{lastNames.join(" ")}</div>
         </div>
 
         <div
@@ -54,16 +51,22 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             borderTop: `2px solid ${INK}`,
-            paddingTop: 24,
-            fontSize: 28,
-            fontFamily: "sans-serif",
+            paddingTop: 22,
+            fontSize: 30,
+            color: INK,
           }}
         >
           <span>React · Next.js · TypeScript</span>
-          <span style={{ color: MUTED }}>{profile.location}</span>
+          <span>{profile.location}</span>
         </div>
       </div>
     ),
-    size,
+    {
+      ...size,
+      fonts: [
+        { name: "Oswald", data: regular, weight: 400, style: "normal" },
+        { name: "Oswald", data: bold, weight: 700, style: "normal" },
+      ],
+    },
   );
 }
