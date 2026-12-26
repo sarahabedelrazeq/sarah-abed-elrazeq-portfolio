@@ -6,12 +6,13 @@ import { useEffect, useRef } from "react";
  * Tunables
  * ------------------------------------------------------------------------- */
 /** Distance between digits (CSS px). */
-const SPACING = 26;
+const SPACING = { x: 16, y: 26 } as const;
 /** Resting digit size, and how much a fully highlighted digit grows (CSS px). */
-const BASE_SIZE = 10;
+const BASE_SIZE = 13;
 const SIZE_GROWTH = 5;
-/** Resting digit opacity (ink colour). */
-const BASE_ALPHA = 0.2;
+/** Resting digit opacity: 1s are ink, 0s are accent, as in the brand pattern. */
+const ONE_ALPHA = 0.13;
+const ZERO_ALPHA = 0.26;
 /** Cursor influence radius (CSS px). */
 const CURSOR_RADIUS = 170;
 /** How far digits are pushed away from the cursor (CSS px). */
@@ -35,19 +36,12 @@ interface Palette {
 function readPalette(): Palette {
   const styles = getComputedStyle(document.documentElement);
   return {
-    ink: styles.getPropertyValue("--ink").trim() || "#161513",
-    accent: styles.getPropertyValue("--accent").trim() || "#0057ff",
+    ink: styles.getPropertyValue("--ink").trim() || "#0a0a0a",
+    accent: styles.getPropertyValue("--accent").trim() || "#0073ff",
   };
 }
 
 const smooth = (t: number) => t * t * (3 - 2 * t);
-/** Stable pseudo-random 0 or 1 for a lattice cell. */
-function digitAt(col: number, row: number): "0" | "1" {
-  let h = Math.imul(col, 374761393) + Math.imul(row, 668265263);
-  h = Math.imul(h ^ (h >>> 13), 1274126177);
-  return ((h ^ (h >>> 16)) & 1) === 0 ? "0" : "1";
-}
-
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
 
 /**
@@ -67,10 +61,9 @@ export function BinaryGrid() {
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
     const fontFamily = getComputedStyle(canvas).fontFamily;
-    let palette = readPalette();
+    const palette = readPalette();
     let width = 0;
     let height = 0;
     let frame = 0;
@@ -105,17 +98,17 @@ export function BinaryGrid() {
       const ox = width * ORIGIN.x;
       const oy = height * ORIGIN.y;
       // One extra row/column on each side so the drifting lattice never shows a gap.
-      const cols = Math.ceil(width / SPACING) + 3;
-      const rows = Math.ceil(height / SPACING) + 3;
+      const cols = Math.ceil(width / SPACING.x) + 3;
+      const rows = Math.ceil(height / SPACING.y) + 3;
       const t = now * 0.00045;
 
       // Continuous drift, wrapped to one cell so it loops forever without jumps.
       const seconds = reduceMotion ? 0 : now / 1000;
       // Whole cells drifted so far: keeps each digit's value attached to it across wraps.
-      const cellsX = Math.floor((seconds * DRIFT.x) / SPACING);
-      const cellsY = Math.floor((seconds * DRIFT.y) / SPACING);
-      const offsetX = seconds * DRIFT.x - cellsX * SPACING - SPACING;
-      const offsetY = seconds * DRIFT.y - cellsY * SPACING - SPACING;
+      const cellsX = Math.floor((seconds * DRIFT.x) / SPACING.x);
+      const cellsY = Math.floor((seconds * DRIFT.y) / SPACING.y);
+      const offsetX = seconds * DRIFT.x - cellsX * SPACING.x - SPACING.x;
+      const offsetY = seconds * DRIFT.y - cellsY * SPACING.y - SPACING.y;
       const swayTime = reduceMotion ? 0 : now * SWAY_SPEED;
 
       ctx.textAlign = "center";
@@ -124,8 +117,8 @@ export function BinaryGrid() {
 
       for (let row = 0; row < rows; row++) {
         for (let col = 0; col < cols; col++) {
-          const gx = offsetX + col * SPACING;
-          const gy = offsetY + row * SPACING;
+          const gx = offsetX + col * SPACING.x;
+          const gy = offsetY + row * SPACING.y;
           // Flowing sway: neighbouring digits move in step, like a soft current.
           let x = gx + Math.sin(gy * 0.018 + swayTime) * SWAY_AMPLITUDE;
           let y = gy + Math.cos(gx * 0.016 + swayTime * 0.8) * SWAY_AMPLITUDE;
@@ -152,18 +145,20 @@ export function BinaryGrid() {
             }
           }
 
-          const highlight = Math.max(influence, wave * 0.55);
+          const highlight = Math.max(influence, wave * 0.28);
           // Half-pixel steps, so the font is only re-set when the size really changes.
           const size = Math.round((BASE_SIZE + highlight * SIZE_GROWTH) * 2) / 2;
-          const alpha = (BASE_ALPHA + highlight * 0.65) * smooth(reveal);
+          // Strict alternation along rows and columns: 1010 / 0101.
+          const isOne = ((col - cellsX + row - cellsY) & 1) === 0;
+          const alpha = ((isOne ? ONE_ALPHA : ZERO_ALPHA) + highlight * 0.65) * smooth(reveal);
 
           ctx.globalAlpha = alpha;
-          ctx.fillStyle = highlight > 0.04 ? palette.accent : palette.ink;
+          ctx.fillStyle = isOne ? palette.ink : palette.accent;
           if (size !== currentSize) {
             ctx.font = `${size}px ${fontFamily}`;
             currentSize = size;
           }
-          ctx.fillText(digitAt(col - cellsX, row - cellsY), x, y);
+          ctx.fillText(isOne ? "1" : "0", x, y);
         }
       }
       ctx.globalAlpha = 1;
@@ -198,10 +193,6 @@ export function BinaryGrid() {
       pointer.target = 0;
     };
     const onVisibility = () => (document.hidden ? pause() : play());
-    const onScheme = () => {
-      palette = readPalette();
-      if (!running) draw(performance.now());
-    };
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
@@ -218,11 +209,10 @@ export function BinaryGrid() {
       document.documentElement.addEventListener("pointerleave", onLeave);
     }
     document.addEventListener("visibilitychange", onVisibility);
-    darkQuery.addEventListener("change", onScheme);
 
     resize();
     play();
-    // The static (reduced-motion) frame needs a redraw once the mono font arrives.
+    // The static (reduced-motion) frame needs a redraw once the web font arrives.
     document.fonts
       .load(`${BASE_SIZE}px ${fontFamily}`, "01")
       .then(() => {
@@ -238,7 +228,6 @@ export function BinaryGrid() {
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVisibility);
-      darkQuery.removeEventListener("change", onScheme);
     };
   }, []);
 
@@ -246,7 +235,7 @@ export function BinaryGrid() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 -z-10 size-full font-mono mask-[radial-gradient(120%_90%_at_20%_30%,black_40%,transparent_85%)]"
+      className="pointer-events-none absolute inset-0 -z-10 size-full mask-[radial-gradient(120%_90%_at_20%_30%,black_40%,transparent_85%)]"
     />
   );
 }
