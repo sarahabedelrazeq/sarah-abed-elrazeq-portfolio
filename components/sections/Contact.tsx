@@ -40,7 +40,7 @@ export function Contact() {
   ];
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="py-20 sm:py-28">
+    <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-10 py-14 sm:scroll-mt-4 sm:py-20">
       <Container>
         <div className="relative pt-6">
           <RevealLine className="absolute inset-x-0 top-0 bg-rule-strong" />

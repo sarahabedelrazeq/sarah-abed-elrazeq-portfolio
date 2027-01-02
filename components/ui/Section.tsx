@@ -16,6 +16,9 @@ interface SectionProps {
  * Editorial section shell: a numbered label column and a content column.
  * Every section gets a single h2 for a correct heading hierarchy.
  *
+ * Spacing: the scroll margin offsets the top padding, so a nav link lands with
+ * the section's rule 2rem below the 4rem sticky header. Change them together.
+ *
  * Motion: the top rule draws in, then the label, heading and intro reveal in
  * sequence, so nothing in a section arrives all at once.
  */
@@ -23,7 +26,7 @@ export function Section({ id, index, label, title, intro, children, className = 
   const headingId = `${id}-heading`;
 
   return (
-    <section id={id} aria-labelledby={headingId} className={`py-20 sm:py-28 ${className}`}>
+    <section id={id} aria-labelledby={headingId} className={`scroll-mt-10 py-14 sm:scroll-mt-4 sm:py-20 ${className}`}>
       <Container>
         <div className="relative pt-6">
           <RevealLine className="absolute inset-x-0 top-0 bg-rule-strong" />
