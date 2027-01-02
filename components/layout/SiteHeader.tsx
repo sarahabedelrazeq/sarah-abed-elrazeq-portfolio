@@ -49,29 +49,37 @@ function ScrollProgress() {
   );
 }
 
-/** Tracks which section is currently in view to highlight its nav link. */
-function useActiveSection(ids: readonly string[]): string {
-  const [active, setActive] = useState(ids[0] ?? "");
+/** Share of the viewport height a section's top must pass to become active. */
+const ACTIVE_LINE = 0.4;
+
+/**
+ * Tracks which section is being read to highlight its nav link: the last one
+ * whose top has passed the active line, or the final one at the page end.
+ */
+function useActiveSection(navItems: readonly NavItem[]): string {
+  const [active, setActive] = useState(navItems[0]?.id ?? "");
 
   useEffect(() => {
-    const elements = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    const update = () => {
+      const { scrollHeight } = document.documentElement;
+      const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= scrollHeight - 2;
+      const line = window.innerHeight * ACTIVE_LINE;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        const first = visible[0];
-        if (first) setActive(first.target.id);
-      },
-      { rootMargin: "-40% 0px -55% 0px" },
-    );
+      const current = navItems.findLast(({ id }) => {
+        const section = document.getElementById(id);
+        return section !== null && (atEnd || section.getBoundingClientRect().top <= line);
+      });
+      if (current) setActive(current.id);
+    };
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [ids]);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [navItems]);
 
   return active;
 }
@@ -81,7 +89,7 @@ export function SiteHeader({ name, navItems, cvPath, cvFileName }: SiteHeaderPro
   const [scrolled, setScrolled] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const reduceMotion = useReducedMotion();
-  const active = useActiveSection(navItems.map((item) => item.id));
+  const active = useActiveSection(navItems);
 
   const close = useCallback((restoreFocus: boolean) => {
     setOpen(false);
